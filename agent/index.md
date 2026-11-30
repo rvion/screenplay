@@ -57,7 +57,7 @@ Toute la spécification vit dans ce dossier — la mettre à jour AVANT de chang
 
 | surface | doc |
 |---|---|
-| TRAVAIL EN COURS de la session précédente : lire EN PREMIER, agir, puis vider | → agent/handoff.md |
+| TRAVAIL EN COURS de la session précédente : lire EN PREMIER, agir, puis vider | `.shipkit/handoff.md` |
 | pourquoi ce projet, définition de « terminé » | → agent/00-vision.md |
 | besoins, hypothèses à valider, non-objectifs | → agent/01-besoins.md |
 | `compute.ts`, livrables, sections du site, contraintes techniques | → agent/02-specification.md |
