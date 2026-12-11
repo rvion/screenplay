@@ -56,3 +56,24 @@
 - Clôture : troisième état, palissade absente
 - Gaine électrique (Ø4, 85 depuis la gauche, 12 à 16 depuis l'avant de la dalle) sur l'implantation et en 3D
 - Façade à 5 cm du bord de la dalle (au lieu de 10) : la gaine sort dans l'abri ; passage derrière 54,9 cm
+
+## 1.0.0 (2026-09-22): the shed I want to build
+
+- A five wall shed with its roof sloping to the back, just under 5 m², became the one.
+- A bill of materials with prices from French shops, each with its source, and a full build guide, step by step.
+- In 3D, a person can stand, sit at the desk or lie on the bed, and two screens and a laptop wait on the desk.
+
+## 0.3.0 (2026-09-19): fitted to the real slab
+
+- I measured the real slab with a tape: a pointed pentagon between two walls.
+- More than ten shed shapes were drawn on it, and a trapezoid won.
+- It got its plans, cut lists, budget and a fold down bed.
+
+## 0.2.0 (2026-06-21): sliders
+
+- The site recomputes everything live: move a slider, and the plans, the tables and the 3D model follow.
+
+## 0.1.0 (2026-06-19): one file of numbers
+
+- One file of numbers makes the plans, the panel cuts, the shopping list and a 3D model.
+- A site on GitHub Pages shows it all, with the door and the windows where I want them.
