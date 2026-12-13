@@ -5,9 +5,10 @@
 <title>Garden office moved</title>
 <meta name="robots" content="noindex" />
 <script>
-  // github pages serves this file for every old path: /screenplay/<rest> → the app's copy on rvion.fr
+  // github pages serves this file for every old path: a document or a picture → its copy under files/, any other path → the page
   var rest = location.pathname.replace(/^\/screenplay\/?/, '')
-  location.replace('https://www.rvion.fr/projects/garden-office/' + (rest ? 'app/' + rest : '') + location.search + location.hash)
+  var keep = /^(docs|assets)\//.test(rest) || /^(docs\.css|favicon\.png|logo\.png|og\.png)$/.test(rest)
+  location.replace('https://www.rvion.fr/projects/garden-office/' + (keep ? 'files/' + rest : '') + location.search + location.hash)
 </script>
 <meta http-equiv="refresh" content="0; url=https://www.rvion.fr/projects/garden-office/" />
 </head>
