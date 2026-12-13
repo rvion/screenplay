@@ -36,10 +36,11 @@ jobs:
         run: npm run test:raw
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Upload artifact (dossier site/)
+      # the site lives on rvion.fr now: pages only sends old links there (redirect/)
+      - name: Upload artifact (dossier redirect/)
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: redirect
 
   deploy:
     needs: build
