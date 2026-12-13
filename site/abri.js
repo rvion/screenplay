@@ -2251,7 +2251,11 @@ ${nu ? "" : `<rect width="${w}" height="${h}" fill="#fbfbf8"/>
       sections.forEach((s, i) => {
         if (s && !s.hidden && s.offsetTop <= ligne) ici = i;
       });
-      liens.forEach((l, i) => l.classList.toggle("ici", i === ici));
+      liens.forEach((l, i) => {
+        l.classList.toggle("ici", i === ici);
+        if (i === ici) l.setAttribute("aria-current", "location");
+        else l.removeAttribute("aria-current");
+      });
     };
     window.addEventListener("scroll", maj, { passive: true });
     maj();

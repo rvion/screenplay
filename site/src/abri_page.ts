@@ -274,7 +274,12 @@ function surligne_section() {
     const ligne = window.scrollY + window.innerHeight * 0.35;
     let ici = 0;
     sections.forEach((s, i) => { if (s && !s.hidden && s.offsetTop <= ligne) ici = i; });
-    liens.forEach((l, i) => l.classList.toggle("ici", i === ici));
+    // aria-current too: rvion.fr lifts this nav into its project panel and draws that mark (data-rvion-menu)
+    liens.forEach((l, i) => {
+      l.classList.toggle("ici", i === ici);
+      if (i === ici) l.setAttribute("aria-current", "location");
+      else l.removeAttribute("aria-current");
+    });
   };
   window.addEventListener("scroll", maj, { passive: true });
   maj();
