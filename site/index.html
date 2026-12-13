@@ -33,7 +33,7 @@
 
   <div class="mise-en-page">
   <aside class="menu">
-    <nav class="sections" id="sommaire" data-rvion-menu="sections">
+    <nav class="sections" id="sommaire">
       <a href="#fiche-chantier">Résumé</a>
       <a href="#implantation">Plan</a>
       <a href="#murs-section">Murs</a>
@@ -47,7 +47,7 @@
       <a href="#questions">Questions</a>
       <a href="#alternatives">Alternatives</a>
     </nav>
-    <nav class="ailleurs" data-rvion-menu="links">
+    <nav class="ailleurs">
       <a href="docs/index.html">Tous les documents</a>
       <a href="https://github.com/rvion/screenplay">Dépôt</a>
     </nav>
@@ -97,11 +97,11 @@
 
     <div class="rangee">
       <section id="implantation">
-        <h2 id="titre-implantation">Implantation sur la dalle</h2>
+        <h2 id="titre-implantation" data-menu="Plan">Implantation sur la dalle</h2>
         <div class="planche" id="planche-implantation"></div>
       </section>
       <section id="sol">
-        <h2 id="titre-sol">Plan de sol</h2>
+        <h2 id="titre-sol" data-menu="">Plan de sol</h2>
         <div class="planche" id="planche-sol"></div>
       </section>
     </div>
@@ -113,7 +113,7 @@
     </section>
 
     <section id="plans">
-      <h2>Élévations, toiture, rehausse <span class="mode" id="plans-mode"></span></h2>
+      <h2 data-menu="Élévations">Élévations, toiture, rehausse <span class="mode" id="plans-mode"></span></h2>
       <div class="maitre">
         <div class="cote-liste"><ol class="liste" id="plans-liste"></ol></div>
         <div class="details" id="plans-details"></div>
@@ -121,7 +121,7 @@
     </section>
 
     <section id="debit">
-      <h2>Débit des panneaux</h2>
+      <h2 data-menu="Débit">Débit des panneaux</h2>
       <div class="trois">
         <div><h3>Murs</h3><div class="table-wrap"><table id="debit-murs"></table></div></div>
         <div><h3>Toit</h3><div class="table-wrap"><table id="debit-toit"></table></div>
@@ -130,7 +130,7 @@
     </section>
 
     <section id="materiaux-section">
-      <h2>Matériaux à acheter <span class="mode" id="materiaux-mode"></span></h2>
+      <h2 data-menu="Matériaux">Matériaux à acheter <span class="mode" id="materiaux-mode"></span></h2>
       <p class="note"><span class="prix">Prix TTC relevés en ligne. </span>Quantités calculées. Sans main-d'œuvre ni livraison.</p>
       <div class="maitre">
         <div class="cote-liste"><ol class="liste" id="materiaux-liste"></ol></div>
@@ -140,7 +140,7 @@
     </section>
 
     <section id="montage">
-      <h2>Guide de montage <span class="mode" id="etapes-mode"></span></h2>
+      <h2 data-menu="Montage">Guide de montage <span class="mode" id="etapes-mode"></span></h2>
       <div class="maitre">
         <div class="cote-liste"><ol class="liste" id="etapes-liste"></ol></div>
         <div class="details" id="etapes">
@@ -161,17 +161,17 @@
     </section>
 
     <section id="pourquoi">
-      <h2>Pourquoi cette forme</h2>
+      <h2 data-menu="Pourquoi">Pourquoi cette forme</h2>
       <div id="pourquoi-corps" class="pourquoi"></div>
     </section>
 
     <section id="questions">
-      <h2>Questions et idées</h2>
+      <h2 data-menu="Questions">Questions et idées</h2>
       <div id="questions-corps" class="pourquoi"></div>
     </section>
 
     <section id="alternatives">
-      <h2>Alternatives <span class="mode" id="alternatives-mode"></span></h2>
+      <h2 data-menu="Alternatives">Alternatives <span class="mode" id="alternatives-mode"></span></h2>
       <p class="note">Une entrée par forme envisagée. Toutes les options dessinées : <a href="docs/etudes/variantes.html">variantes</a> ; les études archivées : <a href="docs/index.html">documents</a>.</p>
       <div class="maitre">
         <div class="cote-liste"><ol class="liste formes" id="alternatives-liste"></ol></div>

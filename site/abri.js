@@ -2251,11 +2251,7 @@ ${nu ? "" : `<rect width="${w}" height="${h}" fill="#fbfbf8"/>
       sections.forEach((s, i) => {
         if (s && !s.hidden && s.offsetTop <= ligne) ici = i;
       });
-      liens.forEach((l, i) => {
-        l.classList.toggle("ici", i === ici);
-        if (i === ici) l.setAttribute("aria-current", "location");
-        else l.removeAttribute("aria-current");
-      });
+      liens.forEach((l, i) => l.classList.toggle("ici", i === ici));
     };
     window.addEventListener("scroll", maj, { passive: true });
     maj();
@@ -3090,13 +3086,8 @@ ${nu ? "" : `<rect width="${w}" height="${h}" fill="#fbfbf8"/>
     return viewer;
   }
 
-  // site/src/abri_main.ts
-  document.addEventListener("DOMContentLoaded", () => {
-    const params = window.SHED_PARAMS;
-    if (!params) {
-      console.error("params.js manquant (window.SHED_PARAMS).");
-      return;
-    }
+  // site/src/abri_app.ts
+  function lance(params) {
     const url = new URLSearchParams(window.location.search);
     const abri = calcule_abri(JSON.parse(JSON.stringify(params)));
     rend_abri(abri);
@@ -3209,5 +3200,15 @@ ${nu ? "" : `<rect width="${w}" height="${h}" fill="#fbfbf8"/>
     window.setTimeout(() => {
       if (boite && !boite.querySelector("canvas") && !boite.textContent.trim()) boite.innerHTML = '<p class="viewer-fallback">Rendu 3D indisponible ici (WebGL requis, ou librairie bloqu\xE9e). Les plans plus bas restent enti\xE8rement valables.</p>';
     }, 4e3);
+  }
+
+  // site/src/abri_main.ts
+  document.addEventListener("DOMContentLoaded", () => {
+    const params = window.SHED_PARAMS;
+    if (!params) {
+      console.error("params.js manquant (window.SHED_PARAMS).");
+      return;
+    }
+    lance(params);
   });
 })();

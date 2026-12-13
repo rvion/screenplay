@@ -17,10 +17,14 @@ const face = (id: string) => `<span class="face">${id}</span>`;
 // repere + cote qui ne se separent jamais (A 200cm)
 const paire = (id: string, c: string) => `<span class="paire">${face(id)} ${c}</span>`;
 
+// where the documents are, relative to the page: docs/ here, files/docs/ on rvion.fr (rvion_module.ts)
+let dossier = "docs/";
+export function dossier_docs(chemin: string): void { dossier = chemin; }
+
 // markdown en ligne des textes de params.json : gras, code, liens (un .md publie pointe vers sa page de docs/)
 export function md_en_ligne(s: string): string {
   return echappe(s)
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, t, href) => `<a href="${/^[a-z]+:/i.test(href) ? href : "docs/" + href.replace(/\.md(#.*)?$/i, ".html$1").toLowerCase()}">${t}</a>`)
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, t, href) => `<a href="${/^[a-z]+:/i.test(href) ? href : dossier + href.replace(/\.md(#.*)?$/i, ".html$1").toLowerCase()}">${t}</a>`)
     .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
     .replace(/`([^`]+)`/g, "<code>$1</code>");
 }
@@ -44,7 +48,7 @@ export function formes_etudiees(p: Params) {
       return { nom: f.nom, svg, chiffres: `${fr(Math.round(a * b) / 1e4)} m² au sol · ${f.note || ""}`, href: f.url || "", commerce: true };
     }
     // etude figee : plan et chiffres du jour ou elle a ete archivee (le plan arrive dans params.js, recopie par emit)
-    if (f.type === "archive") return { nom: f.nom, svg: f.svg || "", chiffres: f.chiffres || "", href: f.href || "" };
+    if (f.type === "archive") return { nom: f.nom, svg: f.svg || "", chiffres: f.chiffres || "", href: (f.href || "").replace(/^docs\//, dossier) };
     return null;
   }).filter(Boolean);
 }
@@ -274,12 +278,7 @@ function surligne_section() {
     const ligne = window.scrollY + window.innerHeight * 0.35;
     let ici = 0;
     sections.forEach((s, i) => { if (s && !s.hidden && s.offsetTop <= ligne) ici = i; });
-    // aria-current too: rvion.fr lifts this nav into its project panel and draws that mark (data-rvion-menu)
-    liens.forEach((l, i) => {
-      l.classList.toggle("ici", i === ici);
-      if (i === ici) l.setAttribute("aria-current", "location");
-      else l.removeAttribute("aria-current");
-    });
+    liens.forEach((l, i) => l.classList.toggle("ici", i === ici));
   };
   window.addEventListener("scroll", maj, { passive: true });
   maj();

@@ -35,3 +35,5 @@ STATUS.full.md
 STATUS.full.md.lock
 .STATUS.full.md.tmp-*
 # <<< shipkit gitignore policy
+# rvion.fr's part of the shed, built by npm run build:rvion, copied by sk site push
+rvion/

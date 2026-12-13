@@ -7,6 +7,8 @@
   "scripts": {
     "build": "node scripts/bundle-site.mjs",
     "watch": "node scripts/bundle-site.mjs --watch",
+    "build:rvion": "node scripts/build-rvion.mjs",
+    "watch:rvion": "node scripts/build-rvion.mjs --watch",
     "typecheck": "shipkit ci --only typecheck",
     "typecheck:raw": "tsc --noEmit",
     "build:cli": "esbuild site/src/cli.ts --bundle --format=esm --platform=node --outfile=scripts/build.mjs",
