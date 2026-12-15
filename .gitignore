@@ -37,3 +37,5 @@ STATUS.full.md.lock
 # <<< shipkit gitignore policy
 # rvion.fr's part of the shed, built by npm run build:rvion, copied by sk site push
 rvion/
+# copies of the identity pictures: the 404 sends these paths to rvion.fr, so pages never serves them
+redirect/*.png
