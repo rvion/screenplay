@@ -79,7 +79,15 @@
       "Bash(sk session)",
       "Bash(sk session default)",
       "Bash(sk gp)",
-      "Bash(sk global-processes)"
+      "Bash(sk global-processes)",
+      "Bash(sk thread ls *)",
+      "Bash(sk thread context *)",
+      "Bash(sk thread rename *)",
+      "Bash(sk thread close *)",
+      "Bash(sk thread ask-allow *)",
+      "Bash(sk new *)",
+      "Bash(sk site push *)",
+      "Bash(sk site dev *)"
     ]
   },
   "hooks": {
